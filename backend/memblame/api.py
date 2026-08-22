@@ -18,10 +18,8 @@ app = FastAPI(title="memblame")
 # on both ends either way.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:3000", "http://127.0.0.1:3000",
-        "http://localhost:3001", "http://127.0.0.1:3001",
-    ],
+    # Any loopback port: the web app may run on 3000/3011/etc. Still 127.0.0.1-only.
+    allow_origin_regex=r"^http://(localhost|127\.0\.0\.1):\d+$",
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )

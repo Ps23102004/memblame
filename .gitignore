@@ -1,0 +1,21 @@
+# memblame store — contains real memory content / transcript excerpts, never commit
+backend/data/
+*.sqlite
+*.sqlite3
+*.db
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.uv/
+
+# Node / Next.js
+web/node_modules/
+web/.next/
+web/out/
+web/.env*.local
+web/npm-debug.log*
+
+# OS
+.DS_Store

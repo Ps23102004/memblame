@@ -13,11 +13,15 @@ from .paths import DB_PATH, TraversalError, validate_slug
 
 app = FastAPI(title="memblame")
 
-# The web frontend runs on a different localhost port in dev; still
-# 127.0.0.1-only on both ends.
+# The web frontend runs on a different localhost port in dev (3001 if
+# 3000 is already taken, Next.js's own fallback); still 127.0.0.1-only
+# on both ends either way.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_origins=[
+        "http://localhost:3000", "http://127.0.0.1:3000",
+        "http://localhost:3001", "http://127.0.0.1:3001",
+    ],
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )

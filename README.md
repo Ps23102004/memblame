@@ -12,7 +12,7 @@ anymore.
 This is a product: a Python backend with a real SQLite data model, plus a
 Next.js web UI. Not a script.
 
-## Real numbers (measured, not invented)
+## What it found (real numbers, measured, not invented)
 
 Ingested against the actual corpus on this machine on 2026-08-21:
 
@@ -38,6 +38,10 @@ Ingested against the actual corpus on this machine on 2026-08-21:
   to a real memory, **19 are dangling** (point at a slug that doesn't
   exist in the corpus).
 - **3 orphan memories** (zero inbound and zero outbound resolved links).
+- **Hubs** (most inbound links — just slugs, not content): `project-dynamo`
+  (44 inbound), `dynamo-master-ledger` (37), `dynamo-winning-recipe` (36),
+  `dynamo-law-local-probes-over-predict-solve` (20),
+  `dynamo-tile-b712ec0-virtualization` (15).
 - Corpus scale: 209 memory files, **2,041 session transcript files
   totalling 1.5GB** across 116 project directories — only the handful of
   session files actually referenced by a memory's `originSessionId` are
@@ -128,6 +132,16 @@ touching anything real). To point it at the real backend above, set in
 NEXT_PUBLIC_MOCK=0
 NEXT_PUBLIC_API_BASE=http://127.0.0.1:8842/api
 ```
+
+The backend's CORS allowlist covers `localhost:3000` and `:3001` (Next's
+own fallback port when 3000 is taken) — both 127.0.0.1-only. If you run
+the frontend on some other port, add it in `backend/memblame/api.py`.
+
+All 5 screens (list/search, memory detail + blame, timeline, graph, diff)
+were verified by hand in a real browser in both light and dark mode —
+once in mock mode, and once wired live against the real 208-memory
+backend above (confirmed the same 208/90 resolved/unresolved split
+renders correctly end to end). `npm run build` passes clean.
 
 ## Hard rules this project follows
 
